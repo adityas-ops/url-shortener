@@ -1,0 +1,6 @@
+{
+  "python.defaultInterpreterPath": ".short/bin/python",
+  "python.analysis.extraPaths": [
+    ".short/lib/python3.14/site-packages"
+  ]
+}
