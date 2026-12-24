@@ -5,6 +5,7 @@ from src.urlshort.dtos import urlReqBody, urlRes
 from src.urlshort.model import URL
 from fastapi import HTTPException
 from src.utils.cache import url_cache
+from src.utils.settings import settings
 
 
 def generate_short_code(length: int = 6):
@@ -19,7 +20,7 @@ def create_url(req: urlReqBody, db: Session) -> urlRes:
     if existing_url:
         return urlRes(
             id=existing_url.id,
-            short_Url=f"http://localhost:5173/{existing_url.short_code}",
+            short_Url=f"{settings.BASE_URL}/{existing_url.short_code}",
             short_code=existing_url.short_code,
         )
  
@@ -33,7 +34,7 @@ def create_url(req: urlReqBody, db: Session) -> urlRes:
     db.refresh(new_url);
     return urlRes(
           id=new_url.id,
-        short_Url=f"http://localhost:5173/{new_url.short_code}",
+        short_Url=f"{settings.BASE_URL}/{new_url.short_code}",
         short_code=new_url.short_code,
     )
 
